@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<!-- 대표 이미지용: index.html을 원하는 화면 상태로 열어 둠 (headless Chrome 고해상도 캡처에 사용) -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden}iframe{border:0;width:1470px;height:900px;display:block}</style></head>
+<body><iframe id="f" src="../index.html#prof"></iframe>
+<script>
+const f=document.getElementById('f');
+f.addEventListener('load',()=>setTimeout(()=>{const w=f.contentWindow;w.eval(`
+  try{localStorage.clear()}catch(e){}
+  for(const k of Object.keys(S))delete S[k];Object.assign(S,initial());finalizeSeed();
+  S.prof='A';const a=S.courses.flatMap(c=>c.items).find(a=>a.demo==='netlog');S.pcur=a.id;S.pv='eval';sync();A.sel='정다온';S.evd=true;S.etab='doc';S.vmode='';render();
+  const t=document.querySelector('.paper');const m=t.querySelector('mark.hl-ailog');t.scrollTop+=m.getBoundingClientRect().top-t.getBoundingClientRect().top-90;scrollTo(0,0);
+`)},800));
+</script></body></html>

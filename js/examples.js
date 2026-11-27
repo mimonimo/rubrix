@@ -1,0 +1,80 @@
+/* 여러 학과의 예시 과제. 형식은 data.js 끝의 DEMO 설명 참고. 학생 이름과 내용은 모두 가상임 */
+DEMO.code={type:'code',short:'로그인 기능 구현',
+ req:'아이디와 비밀번호를 받아 DB로 로그인을 확인하는 파이썬 함수 과제. 보안(SQL 인젝션, 비밀번호 저장)을 꼭 고려하게 하고, 테스트 케이스와 실행 결과도 내게 할 것.',
+ mats:[{name:'9주차_DB 연동과 보안.pptx',text:'9주차: 파이썬 DB 연동\n- sqlite3 연결, 커서, 매개변수 바인딩(?)\n- 문자열 포매팅으로 SQL을 만들면 SQL 인젝션에 취약함\n- 비밀번호는 평문 저장 금지, hashlib.pbkdf2_hmac 등으로 해시해 저장\n- 실패 횟수 제한, 예외 처리(try/except)'}],
+ plan:{type:'code',title:'로그인 기능 구현',
+  elements:[{name:'요구사항 충족',status:'명확',comment:'로그인 확인 함수가 명확히 요구됨.',suggestion:''},{name:'코드 설계·가독성',status:'개방형',comment:'함수 구조는 학생 재량으로 열어 둠.',suggestion:''},{name:'예외 처리·보안',status:'명확',comment:'SQL 인젝션과 비밀번호 저장 방식이 명시됨.',suggestion:''},{name:'설명·테스트',status:'명확',comment:'테스트 케이스와 실행 결과 제출이 요구됨.',suggestion:''}],
+  items:[
+   {name:'로그인 함수 코드',desc:'아이디·비밀번호를 받아 DB로 확인하는 함수',format:'파이썬 코드',kind:'코드',limit:0,guide:['매개변수 바인딩으로 SQL을 실행할 것','비밀번호는 해시로 비교할 것','함수와 변수 이름을 알아보기 쉽게 지을 것'],ai:{level:'조건부 허용',acts:['concept','debug'],rule:'함수 구조와 핵심 로직은 직접 작성'}},
+   {name:'보안·예외 처리 설명',desc:'어떤 위협을 어떻게 막았는지 설명',format:'A4 0.5장',kind:'글',limit:1000,guide:['막으려는 위협을 구체적으로 적을 것','코드의 어느 부분이 그 역할을 하는지 짚을 것'],ai:{level:'조건부 허용',acts:['concept','search','polish'],rule:''}},
+   {name:'테스트 케이스',desc:'정상, 실패, 공격 입력을 포함한 테스트 코드',format:'파이썬 코드',kind:'코드',limit:0,guide:['정상 로그인, 틀린 비밀번호, 없는 아이디를 포함할 것','SQL 인젝션 시도 입력을 포함할 것'],ai:{level:'조건부 허용',acts:['idea','concept','debug'],rule:'테스트 아이디어는 참고할 수 있으나 코드는 직접 작성'}},
+   {name:'실행 결과',desc:'테스트를 실행한 화면',format:'캡처 이미지',kind:'파일',limit:0,guide:['테스트 전체 결과가 보이게 캡처할 것'],ai:{level:'금지',acts:[],rule:'직접 실행한 화면만 첨부'}}],
+  policy:{log:'필수',cite:false,reflect:true,penalty:'재제출 요청',note:''},
+  brief:'아이디와 비밀번호를 받아 SQLite DB로 로그인을 확인하는 파이썬 함수를 작성하시오. SQL 인젝션을 막고 비밀번호는 해시로 저장·비교해야 함.\n\n[제출 항목]\n1) 로그인 함수 코드\n2) 보안·예외 처리 설명\n3) 테스트 케이스\n4) 실행 결과',
+  rubric:[{name:'요구사항 충족',weight:30,high:'정상·실패 로그인을 모두 정확히 처리함',mid:'일부 경우를 처리하지 못함',low:'핵심 기능이 동작하지 않음'},{name:'코드 설계·가독성',weight:20,high:'함수 분리와 이름이 명확함',mid:'동작은 하나 구조가 복잡함',low:'구조와 이름이 불분명함'},{name:'예외 처리·보안',weight:30,high:'인젝션과 평문 저장을 모두 막고 예외를 처리함',mid:'일부 위협만 막음',low:'보안 고려가 없음'},{name:'설명·테스트',weight:20,high:'공격 입력까지 테스트하고 결과를 설명함',mid:'정상 경우만 테스트함',low:'테스트가 없음'}],
+  goals:['DB 연동 코드에서 SQL 인젝션을 막는 방법을 설명할 수 있다.','비밀번호를 안전하게 저장하고 비교할 수 있다.'],tasks:['로그인 확인 함수를 구현한다.','공격 입력을 포함한 테스트를 작성하고 실행한다.']},
+ me:{answers:[],decl:[]},
+ others:[
+  {name:'김민지',answers:['def login(conn, user_id, pw):\n    row = conn.execute("SELECT salt, pw_hash FROM users WHERE id = ?", (user_id,)).fetchone()\n    if row is None:\n        return False\n    salt, saved = row\n    digest = hashlib.pbkdf2_hmac("sha256", pw.encode(), salt, 100_000)\n    return hmac.compare_digest(digest, saved)','물음표 자리표시자로 값을 넘겨 SQL 인젝션을 막았다. 비밀번호는 솔트와 함께 pbkdf2로 해시해 저장하고, compare_digest로 비교해 시간 차 공격도 줄였다. 없는 아이디는 바로 False를 돌려준다.','def test_login():\n    assert login(conn, "kim", "pass1234")\n    assert not login(conn, "kim", "wrong")\n    assert not login(conn, "nobody", "x")\n    assert not login(conn, "\' OR 1=1 --", "x")',''],
+   decl:[{used:true,note:'compare_digest가 왜 필요한지 물어봄, 교재와 비교해 확인함',log:'나: 해시 비교할 때 == 대신 hmac.compare_digest를 쓰는 이유가 뭐야?\nAI: 문자열 비교 시간이 달라지는 점을 이용한 시간 차 공격을 막기 위해서입니다.'},{used:false},{used:false},{used:false}],att:{3:['test_result.png']}},
+  {name:'박준호',answers:['def login(conn, user_id, pw):\n    q = f"SELECT * FROM users WHERE id = \'{user_id}\' AND pw = \'{pw}\'"\n    return conn.execute(q).fetchone() is not None','아이디와 비밀번호가 맞는지 DB에서 확인한다. 틀리면 None이 나와서 False가 된다.','def test_login():\n    assert login(conn, "park", "1234")\n    assert not login(conn, "park", "0000")',''],
+   decl:[{used:false},{used:false},{used:false},{used:false}],att:{3:['run.png']}},
+  {name:'최서연',answers:['def login(conn, user_id, pw):\n    row = conn.execute("SELECT salt, pw_hash FROM users WHERE id = ?", (user_id,)).fetchone()\n    if row is None:\n        return False\n    salt, saved = row\n    digest = hashlib.pbkdf2_hmac("sha256", pw.encode(), salt, 100_000)\n    return hmac.compare_digest(digest, saved)','물음표 자리표시자로 값을 넘겨 SQL 인젝션을 막았다. 비밀번호는 솔트와 함께 pbkdf2로 해시해 저장하고, compare_digest로 비교해 시간 차 공격도 줄였다.','def test_login():\n    assert login(conn, "choi", "pw")\n    assert not login(conn, "choi", "bad")',''],
+   decl:[{used:false},{used:false},{used:false},{used:false}]}]};
+
+DEMO.mkt={type:'report',short:'동네 가게 SNS 홍보 기획서',
+ req:'학교 근처 실제 가게 하나를 골라 SNS 홍보 기획서를 쓰게 하려고 함. 현황 분석, 타깃 고객, 콘텐츠 기획, 성과 측정까지. 시안 이미지는 AI로 만들어도 되지만 표시하게.',
+ mats:[{name:'6주차_STP와 디지털 마케팅.pdf',text:'6주차: STP 전략\n- 시장 세분화, 표적 시장 선정, 포지셔닝\n- 페르소나: 나이, 생활 패턴, 구매 동기\n- SNS 성과 지표: 도달, 참여율, 저장 수, 방문 전환'}],
+ plan:{type:'report',title:'동네 가게 SNS 홍보 기획서',
+  elements:[{name:'상황 분석',status:'명확',comment:'가게 현황 분석이 요구됨.',suggestion:''},{name:'타깃 설정',status:'명확',comment:'타깃 고객 정의가 요구됨.',suggestion:''},{name:'콘텐츠 기획',status:'개방형',comment:'콘텐츠 형식은 학생 재량으로 열어 둠.',suggestion:''},{name:'성과 측정',status:'명확',comment:'성과 측정 계획이 요구됨.',suggestion:''}],
+  items:[
+   {name:'가게 현황 분석',desc:'가게의 강점, 약점, 주변 경쟁 상황',format:'A4 0.5장',kind:'글',limit:1200,guide:['직접 방문하거나 사장님께 들은 내용을 포함할 것','경쟁 가게와 비교할 것'],ai:{level:'허용',acts:['idea','search','concept','polish'],rule:'방문·인터뷰 내용은 직접 작성'}},
+   {name:'타깃 고객 정의',desc:'핵심 고객 페르소나 한 명',format:'A4 0.5장',kind:'글',limit:800,guide:['나이, 생활 패턴, 방문 이유를 구체적으로 적을 것'],ai:{level:'조건부 허용',acts:['search','concept'],rule:''}},
+   {name:'SNS 콘텐츠 기획안',desc:'게시물 3개의 주제, 문구, 시안',format:'표와 시안 이미지',kind:'글',limit:1500,guide:['게시물마다 목적과 타깃을 연결할 것','AI로 만든 시안 이미지는 표시할 것'],ai:{level:'조건부 허용',acts:['idea','search','polish','media'],rule:'게시물 문구는 직접 작성, AI 시안 이미지는 표시'}},
+   {name:'성과 측정 계획',desc:'지표와 목표치, 측정 방법',format:'표',kind:'글',limit:800,guide:['지표마다 목표치와 측정 주기를 적을 것'],ai:{level:'조건부 허용',acts:['concept','search'],rule:''}}],
+  policy:{log:'선택',cite:true,reflect:false,penalty:'해당 항목 감점',note:''},
+  brief:'학교 근처 실제 가게 하나를 골라 SNS 홍보 기획서를 작성하시오.\n\n[제출 항목]\n1) 가게 현황 분석\n2) 타깃 고객 정의\n3) SNS 콘텐츠 기획안\n4) 성과 측정 계획',
+  rubric:[{name:'상황 분석',weight:25,high:'직접 조사한 내용으로 강점과 경쟁을 분석함',mid:'일반적인 분석에 그침',low:'분석이 없음'},{name:'타깃 설정',weight:20,high:'페르소나가 구체적이고 근거가 있음',mid:'타깃이 막연함',low:'타깃이 없음'},{name:'콘텐츠 기획',weight:35,high:'게시물이 타깃·목적과 일관되게 연결됨',mid:'아이디어는 있으나 연결이 약함',low:'기획이 구체적이지 않음'},{name:'성과 측정',weight:20,high:'지표, 목표치, 측정 방법이 모두 있음',mid:'지표만 있음',low:'측정 계획이 없음'}],
+  goals:['STP 개념을 실제 가게에 적용할 수 있다.','SNS 성과 지표를 설계할 수 있다.'],tasks:['가게를 직접 조사하고 타깃을 정한다.','게시물 3개를 기획하고 성과 측정 계획을 세운다.']},
+ me:{answers:['학교 정문 앞 \'소담분식\'은 15년 된 분식집이다. 사장님 말로는 시험 기간 저녁에 손님이 가장 많고, 평소 오후 3~5시가 한산하다. 근처에 프랜차이즈 김밥집이 2곳 새로 생겨 점심 손님이 줄었다.','21세 대학생 \'지수\'. 오후 수업이 끝나면 동아리방에 가기 전 간단히 먹을 곳을 찾는다. 인스타그램으로 맛집을 저장해 두고 친구와 같이 간다.','1) 오후 3~5시 \'공강 세트\' 소개 릴스 2) 사장님 15년 떡볶이 소스 이야기 카드뉴스 3) 시험 기간 야식 할인 공지. 시안 이미지는 AI로 만들었음(표시함).','도달 수(주 1회 확인, 목표 1,000), 저장 수(목표 게시물당 50), 공강 세트 판매량(사장님 장부, 목표 하루 20개).'],
+  decl:[{used:true,note:'인터뷰 질문 목록을 같이 만들어 봄',log:'나: 분식집 사장님 인터뷰 질문 5개 추천해 줘\nAI: 1. 가장 바쁜 시간대는 언제인가요? ...'},{used:false},{used:true,note:'카드뉴스 시안 이미지를 만듦',link:'https://chatgpt.com/share/example-mkt'},{used:false}]},
+ others:[
+  {name:'정우진',answers:['학교 후문 카페 \'오후세시\'는 좌석이 많지만 위치가 골목 안쪽이라 잘 안 보인다. 직접 세어 보니 평일 오후 손님이 10명 안팎이었다.','25세 복학생, 조용히 과제할 곳을 찾는 사람.','1) 콘센트 자리 지도 2) 시험 기간 연장 영업 3) 단골 스탬프 이벤트.','팔로워 수, 스탬프 발급 수.'],decl:[{used:false},{used:false},{used:true,note:'게시물 문구 아이디어'},{used:false}]},
+  {name:'강다은',answers:['꽃집 \'봄날\'은 졸업 시즌 매출이 크고 평소에는 적다.','20대 초반 대학생.','SNS에 꽃 사진을 올린다. 할인 이벤트를 한다. 후기를 올린다.','좋아요 수.'],decl:[{used:true,note:'기획서 전체 초안을 받아서 고침',log:'나: 꽃집 SNS 홍보 기획서를 써 줘\nAI: 1. 현황 분석: 졸업 시즌 매출이 크고...'},{used:true,note:'타깃 작성'},{used:true,note:'콘텐츠 작성'},{used:false}]}]};
+
+DEMO.nurse={type:'lab',short:'활력징후 측정 실습 보고서',
+ req:'동료 학생을 대상으로 활력징후(체온, 맥박, 호흡, 혈압)를 측정하고 정상 범위와 비교하는 실습 보고서. 측정 기록은 반드시 직접, 대상자 개인정보는 쓰지 않게.',
+ mats:[{name:'3주차_활력징후 측정.pdf',text:'3주차: 활력징후\n- 성인 정상 범위: 체온 36.5~37.5℃, 맥박 60~100회/분, 호흡 12~20회/분, 혈압 120/80mmHg 미만\n- 측정 전 5분 안정, 같은 팔·같은 자세 유지\n- 측정 오차 요인: 커프 크기, 측정 직전 활동, 대화'}],
+ plan:{type:'lab',title:'활력징후 측정 실습 보고서',
+  elements:[{name:'측정 준비',status:'명확',comment:'측정 전 준비가 요구됨.',suggestion:''},{name:'측정 정확성',status:'명확',comment:'직접 측정한 기록이 요구됨.',suggestion:''},{name:'결과 해석',status:'명확',comment:'정상 범위 비교가 요구됨.',suggestion:''},{name:'성찰',status:'누락',comment:'평가 요소이나 요청에 드러나지 않음.',suggestion:'"실습에서 어려웠던 점과 개선할 점을 적을 것"을 추가할 것.'}],
+  items:[
+   {name:'측정 환경과 준비',desc:'측정 도구, 대상자 상태, 준비 과정',format:'A4 0.5장',kind:'글',limit:800,guide:['측정 전 안정 시간과 자세를 적을 것','사용한 도구를 적을 것'],ai:{level:'허용',acts:['search','concept','polish'],rule:''}},
+   {name:'측정 기록',desc:'체온, 맥박, 호흡, 혈압 측정값 2회 이상',format:'표',kind:'글',limit:0,guide:['측정 시각과 값을 표로 적을 것','2회 이상 측정할 것'],ai:{level:'금지',acts:[],rule:'직접 측정한 값만 기록'}},
+   {name:'정상 범위 비교·해석',desc:'측정값을 정상 범위와 비교하고 차이의 원인을 해석',format:'A4 0.5장',kind:'글',limit:1000,guide:['항목마다 정상 범위와 비교할 것','벗어난 값이 있으면 가능한 원인을 적을 것'],ai:{level:'조건부 허용',acts:['concept','search'],rule:'해석 문장은 직접 작성'}},
+   {name:'실습 성찰',desc:'어려웠던 점과 개선할 점',format:'A4 0.3장',kind:'글',limit:600,guide:['실제로 겪은 상황을 적을 것'],ai:{level:'조건부 허용',acts:['polish'],rule:''}}],
+  policy:{log:'필수',cite:true,reflect:false,penalty:'면담 후 판단',note:'측정 대상자의 이름 등 개인정보는 적지 말 것'},
+  brief:'동료 학생을 대상으로 활력징후를 측정하고 정상 범위와 비교하는 실습 보고서를 작성하시오.\n\n[제출 항목]\n1) 측정 환경과 준비\n2) 측정 기록\n3) 정상 범위 비교·해석\n4) 실습 성찰',
+  rubric:[{name:'측정 준비',weight:15,high:'안정 시간, 자세, 도구를 모두 기술함',mid:'일부 빠짐',low:'준비 기술이 없음'},{name:'측정 정확성',weight:35,high:'모든 항목을 2회 이상 정확히 기록함',mid:'일부 항목이나 반복이 빠짐',low:'기록이 부정확함'},{name:'결과 해석',weight:30,high:'정상 범위와 비교하고 원인을 근거 있게 해석함',mid:'비교만 함',low:'해석이 없음'},{name:'성찰',weight:20,high:'구체적 경험과 개선점을 제시함',mid:'일반적인 소감에 그침',low:'성찰이 없음'}],
+  goals:['활력징후를 정확한 절차로 측정할 수 있다.','측정값을 정상 범위와 비교해 해석할 수 있다.'],tasks:['동료를 대상으로 활력징후를 2회 이상 측정한다.','결과를 정상 범위와 비교해 보고서로 정리한다.']},
+ me:{answers:['디지털 체온계, 자동 혈압계, 초시계를 썼다. 대상자는 의자에 앉아 5분 쉬게 한 뒤 왼팔로 측정했다.','1회(14:05) 체온 36.8℃, 맥박 78회, 호흡 16회, 혈압 118/76\n2회(14:15) 체온 36.7℃, 맥박 74회, 호흡 15회, 혈압 116/74','모든 값이 정상 범위 안이었다. 1회차 맥박이 조금 높았는데 측정 직전에 계단을 올라왔기 때문으로 보인다.','처음에 커프를 너무 느슨하게 감아 다시 쟀다. 다음에는 커프 위치를 먼저 확인하겠다.'],
+  decl:[{used:true,note:'커프 크기 기준을 물어봄',log:'나: 성인 혈압 커프 크기는 어떻게 골라?\nAI: 위팔 둘레의 약 40% 너비...'},{used:false},{used:false},{used:false}]},
+ others:[
+  {name:'윤지호',answers:['수은 없는 전자 체온계와 수동 혈압계를 썼다. 대상자는 누운 자세로 3분 쉬었다.','1회 체온 36.5℃, 맥박 82회, 호흡 18회, 혈압 124/82\n2회 체온 36.6℃, 맥박 80회, 호흡 17회, 혈압 122/80','혈압이 정상 범위보다 조금 높다. 수동 혈압계를 처음 써서 측정 오차가 있었을 수 있다.','청진기로 코로트코프 음을 듣기 어려웠다.'],decl:[{used:false},{used:false},{used:false},{used:false}]},
+  {name:'한예린',answers:['자동 혈압계를 사용했다.','체온 36.6℃, 맥박 72회, 호흡 16회, 혈압 115/75','모두 정상이다.','측정이 어렵지 않았다.'],
+   decl:[{used:false},{used:true,note:'측정값 예시를 받아서 정리함',log:'나: 20대 여성 활력징후 측정값 예시 만들어 줘\nAI: 체온 36.6℃, 맥박 72회/분, 호흡 16회/분, 혈압 115/75mmHg'},{used:false},{used:false}]}]};
+
+DEMO.kids={type:'custom',short:'유아 놀이 활동 계획안',
+ req:'만 4세 반을 대상으로 한 실내 놀이 활동 계획안. 놀이 목표, 준비물, 전개, 안전 배려를 포함하고 누리과정 영역과 연결하게.',
+ mats:[{name:'5주차_누리과정 놀이 중심.docx',text:'5주차: 놀이 중심 교육과정\n- 누리과정 5개 영역: 신체운동·건강, 의사소통, 사회관계, 예술경험, 자연탐구\n- 유아 주도 놀이, 교사는 지원자\n- 안전: 작은 부품 삼킴 주의, 동선 확보'}],
+ plan:{type:'custom',title:'만 4세 실내 놀이 활동 계획안',
+  elements:[{name:'목표 적합성',status:'명확',comment:'누리과정 영역 연결이 요구됨.',suggestion:''},{name:'활동 구성',status:'개방형',comment:'놀이 종류는 학생 재량으로 열어 둠.',suggestion:''},{name:'발달 고려',status:'누락',comment:'만 4세 발달 특성 반영이 드러나지 않음.',suggestion:'"만 4세 발달 특성을 반영한 이유를 적을 것"을 추가할 것.'},{name:'안전·배려',status:'명확',comment:'안전 배려가 요구됨.',suggestion:''}],
+  items:[
+   {name:'놀이 주제와 목표',desc:'놀이 주제와 누리과정 영역별 목표',format:'A4 0.3장',kind:'글',limit:600,guide:['누리과정 영역을 하나 이상 연결할 것'],ai:{level:'조건부 허용',acts:['idea','search','concept'],rule:''}},
+   {name:'준비물과 환경 구성',desc:'준비물 목록과 공간 배치',format:'표 또는 그림',kind:'글',limit:600,guide:['유아 수에 맞는 수량을 적을 것'],ai:{level:'허용',acts:['idea','search','concept','polish'],rule:''}},
+   {name:'활동 전개 계획',desc:'도입, 전개, 마무리 단계별 교사 발문과 유아 활동',format:'A4 1장',kind:'글',limit:2000,guide:['유아가 주도하는 장면을 포함할 것','교사 발문을 구체적으로 적을 것'],ai:{level:'조건부 허용',acts:['idea','concept'],rule:'교사 발문은 직접 작성'}},
+   {name:'안전·배려 사항',desc:'안전 위험과 개별 유아 배려',format:'A4 0.3장',kind:'글',limit:600,guide:['예상 위험과 대처를 짝지어 적을 것'],ai:{level:'조건부 허용',acts:['search','concept'],rule:''}}],
+  policy:{log:'선택',cite:true,reflect:false,penalty:'면담 후 판단',note:''},
+  brief:'만 4세 반을 대상으로 한 실내 놀이 활동 계획안을 작성하시오.\n\n[제출 항목]\n1) 놀이 주제와 목표\n2) 준비물과 환경 구성\n3) 활동 전개 계획\n4) 안전·배려 사항',
+  rubric:[{name:'목표 적합성',weight:25,high:'누리과정 영역과 목표가 명확히 연결됨',mid:'연결이 약함',low:'목표가 없음'},{name:'활동 구성',weight:35,high:'유아 주도 장면과 교사 발문이 구체적임',mid:'교사 주도 위주임',low:'전개가 불분명함'},{name:'발달 고려',weight:20,high:'만 4세 발달 특성을 근거로 활동을 설계함',mid:'일부만 고려함',low:'고려가 없음'},{name:'안전·배려',weight:20,high:'위험과 대처, 개별 배려를 모두 제시함',mid:'일부만 제시함',low:'안전 고려가 없음'}],
+  goals:['누리과정 영역과 연결된 놀이 목표를 세울 수 있다.','유아 주도 놀이를 지원하는 활동을 설계할 수 있다.'],tasks:['만 4세 실내 놀이 활동 계획안을 작성한다.']},
+ me:{answers:[],decl:[]},others:[]};

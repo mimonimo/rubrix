@@ -1,0 +1,5 @@
+나: IPsec에서 IKE랑 ESP가 각각 뭐 하는 거야? 헷갈려
+AI: IKE(Internet Key Exchange)는 두 장비가 서로를 인증하고 암호화에 쓸 키를 안전하게 정하는 절차입니다. ESP(Encapsulating Security Payload)는 그렇게 정한 키로 실제 데이터 패킷을 암호화하고 무결성을 확인하는 부분입니다. 즉 IKE가 먼저 약속을 정하고, ESP가 그 약속대로 데이터를 보호합니다.
+나: 그럼 NAT-T는 왜 필요해?
+AI: ESP 패킷에는 포트 번호가 없어서 NAT 장비를 지날 때 문제가 생길 수 있습니다. NAT-T는 ESP를 UDP 4500에 감싸서 NAT를 통과하게 해 줍니다.
+나: 고마워. 정책은 내가 짤게

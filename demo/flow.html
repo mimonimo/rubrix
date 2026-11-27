@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>Rubrix 흐름</title>
+<style>
+:root{--ink:#18211c;--mute:#5c6660;--g-bg:#e9f5dc;--g-tx:#3b6a1e;--n-bg:#f3f4f1}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;background:#fff;color:var(--ink);font-family:"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;padding:120px 110px;display:flex;flex-direction:column;justify-content:center}
+header{margin-bottom:60px;display:flex;justify-content:space-between;align-items:flex-end}
+.rb{display:flex;align-items:center;gap:18px;margin-right:10px}
+.bub{background:#e9f5dc;color:#3b6a1e;font-size:26px;font-weight:700;padding:16px 24px;border-radius:20px 20px 4px 20px;margin-bottom:90px}
+h1{font-size:64px;font-weight:800;letter-spacing:-1.8px}
+header p{font-size:32px;color:var(--mute);margin-top:14px}
+header p.desc{font-size:24px;line-height:1.6;color:#3d4440;margin-top:26px}
+.flow{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr 44px 1fr 44px 1fr;align-items:stretch}
+.st{background:var(--n-bg);border-radius:22px;padding:38px 30px 40px}
+.st b{display:block;font-size:24px;color:var(--g-tx);font-weight:800;margin-bottom:14px}
+.st h2{font-size:38px;font-weight:800;letter-spacing:-.8px;margin-bottom:14px}
+.st p{font-size:24px;color:var(--mute);line-height:1.4;word-break:keep-all}
+.ar{display:flex;align-items:center;justify-content:center;color:#b9c0ba;font-size:30px}
+.band{margin-top:22px;background:var(--g-bg);color:var(--g-tx);border-radius:22px;padding:26px 34px;font-size:28px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.band span{font-weight:500;font-size:24px;opacity:.85}
+</style></head><body>
+<header><div><h1>Rubrix</h1><p>커리큘럼부터 과제, 채점까지 하나의 기준으로</p><p class="desc">기술이 바뀌면 가르칠 내용도 바뀝니다. Rubrix는 최신 동향을 반영해 커리큘럼과 강의 자료를 다듬고,<br>같은 학습 성과 기준으로 과제를 내고, 제출 전 점검과 근거 있는 채점까지 이어 갑니다.</p></div><div class="rb"><span class="bub">처음부터 끝까지 같은 기준!</span><svg class="rubi" width="210" height="210" viewBox="0 0 48 48" aria-label="루비"><g>
+<path d="M11 6h20l8 8v26a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z" fill="#fff" stroke="#18211c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M31 6v6a2 2 0 0 0 2 2h6" fill="#eceee9" stroke="#18211c" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="15.5" cy="25" r="2" fill="#ffd6cf"/><circle cx="32.5" cy="25" r="2" fill="#ffd6cf"/>
+<circle cx="19" cy="21" r="1.7" fill="#18211c"/><circle cx="29" cy="21" r="1.7" fill="#18211c"/>
+<path d="M21 26.5c1.6 1.6 4.4 1.6 6 0" fill="none" stroke="#18211c" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="13" y="32.5" width="16" height="3.2" rx="1" fill="#ffe680"/><path d="M13 34h14M13 38.5h10" stroke="#9aa39d" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M30 35.5l2.5 2.5 5-5.5" fill="none" stroke="#1f6b4f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div></header>
+<div class="flow">
+ <div class="st"><b>1</b><h2>커리큘럼</h2><p>학습 성과와 15주 강의</p></div><div class="ar">→</div>
+ <div class="st"><b>2</b><h2>과제 출제</h2><p>학습 성과로 평가 기준</p></div><div class="ar">→</div>
+ <div class="st"><b>3</b><h2>제출 전 점검</h2><p>학생이 미리 확인</p></div><div class="ar">→</div>
+ <div class="st"><b>4</b><h2>채점</h2><p>근거가 붙은 채점 초안</p></div><div class="ar">→</div>
+ <div class="st"><b>5</b><h2>결과</h2><p>점수와 근거 공개</p></div>
+</div>
+<div class="band">같은 학습 성과 기준<span>강의 자료부터 결과까지</span></div>
+</body></html>
