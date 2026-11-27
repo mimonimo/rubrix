@@ -12,6 +12,15 @@
 
 ![핵심 흐름](demo/rubrix_흐름도.png)
 
+## 화면
+
+<table>
+<tr><td width="50%"><img src="docs/readme/1_trend.jpg" alt="최근 동향 분석과 반영 제안"><br><sub>최근 동향 분석과 반영 제안</sub></td><td width="50%"><img src="docs/readme/2_curriculum.jpg" alt="15주 커리큘럼과 주차별 강의 슬라이드"><br><sub>15주 커리큘럼과 주차별 강의 슬라이드</sub></td></tr>
+<tr><td width="50%"><img src="docs/readme/3_rubric.jpg" alt="학습 성과에 연결된 과제·평가 기준"><br><sub>학습 성과에 연결된 과제·평가 기준</sub></td><td width="50%"><img src="docs/readme/4_submit.jpg" alt="학생 제출: 보고서를 목차별로 자동 분리"><br><sub>학생 제출: 보고서를 목차별로 자동 분리</sub></td></tr>
+<tr><td width="50%"><img src="docs/readme/5_precheck.jpg" alt="제출 전 점검 결과"><br><sub>제출 전 점검 결과</sub></td><td width="50%"><img src="docs/readme/6_grading.jpg" alt="근거가 붙은 채점 초안"><br><sub>근거가 붙은 채점 초안</sub></td></tr>
+<tr><td width="50%"><img src="docs/readme/7_summary.jpg" alt="실제 제출물 20편의 종합 결과지"><br><sub>실제 제출물 20편의 종합 결과지</sub></td><td width="50%"><img src="docs/readme/8_result.jpg" alt="학생 결과: 점수와 근거"><br><sub>학생 결과: 점수와 근거</sub></td></tr>
+</table>
+
 - 교수자: 학습 성과와 강의 핵심 요소를 정하면, 최근 동향을 반영한 15주 커리큘럼과 주차별 강의 슬라이드, 학습 성과에 연결된 과제·평가 기준이 만들어집니다. 채점 버튼 하나로 근거 문장이 붙은 채점 초안을 받습니다.
 - 학생: 보고서 파일과 AI 대화 기록을 올리면 목차별로 나뉘고, 제출 전에 교수자와 같은 기준으로 미리 점검합니다. 결과에서는 항목별 점수 근거를 보고 자기 보고서의 해당 문장으로 이동합니다.
 
